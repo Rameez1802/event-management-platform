@@ -337,15 +337,15 @@ This endpoint provides the backend server and database connection status.
 
 ### Organization Account
 
-Email: `[Add test organization email]`
+Email: `technova@gmail.com`
 
-Password: `[Add test organization password]`
+Password: `12345678`
 
 ### Administrator Account
 
-Email: `[Add admin email]`
+Email: `admin@gmail.com`
 
-Password: `[Add admin password]`
+Password: `admin@123456`
 
 These credentials should be replaced with working test account credentials before submission.
 
@@ -381,11 +381,16 @@ MongoDB Atlas is used for cloud database hosting, and Cloudinary is used for ima
 
 ### Skipped Features
 
-`[List any assignment requirements that have not been implemented. Update this section after final verification.]`
+- Multiple pre-built landing page templates.
+- Drag-and-drop landing page section reordering.
+- File upload fields in the dynamic registration form.
+- Automated unit and integration test suites.
 
 ### Known Issues
 
-`[List any known issues. If none are identified after testing, state that no known issues remain.]`
+- No known critical issues have been identified during the deployment and basic application testing.
+- The application has been deployed with the frontend and backend connected to the MongoDB Atlas database.
+- Further testing across different browsers, devices, and usage scenarios may identify additional improvements.
 
 ## 12. Assumptions
 
@@ -396,20 +401,7 @@ MongoDB Atlas is used for cloud database hosting, and Cloudinary is used for ima
 - Ticket categories control registration limits and availability.
 - Platform administration is separate from organization accounts.
 
-## 13. Demo Video
 
-The demonstration video will cover the complete event creation and registration workflow:
-
-1. Organization signup and login.
-2. Creating an event.
-3. Building and customizing the landing page.
-4. Creating a dynamic registration form.
-5. Configuring ticket categories and capacity.
-6. Publishing the event.
-7. Registering as a visitor.
-8. Viewing participants and exporting registration data.
-
-**Demo Video:** `[Add Loom or unlisted YouTube URL]`
 
 ## 14. License
 
