@@ -1,5 +1,6 @@
 
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+
 import {
   CalendarDays,
   LayoutDashboard,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 
 const Sidebar = ({ mobileOpen, setMobileOpen }) => {
+  const navigate = useNavigate();
 
   const navigation = [
     {
@@ -54,10 +56,10 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
         `}
       >
 
-        {/* Logo */}
         <div className="h-20 px-6 flex items-center justify-between border-b border-slate-100">
 
           <div className="flex items-center gap-3">
+
             <div className="bg-indigo-600 p-2.5 rounded-xl text-white">
               <CalendarDays size={23} />
             </div>
@@ -71,6 +73,7 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
                 ORGANIZER WORKSPACE
               </p>
             </div>
+
           </div>
 
           <button
@@ -82,7 +85,6 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
 
         </div>
 
-        {/* Navigation */}
         <div className="flex-1 px-4 py-7">
 
           <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-4">
@@ -94,7 +96,10 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
             {navigation.map((item) => {
               const Icon = item.icon;
 
-              const available = item.path === "/dashboard";
+              const available = [
+                "/dashboard",
+                "/events"
+              ].includes(item.path);
 
               return (
                 <NavLink
@@ -103,9 +108,6 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
                   onClick={(e) => {
                     if (!available) {
                       e.preventDefault();
-                      window.dispatchEvent(
-                        new CustomEvent("event-platform-coming-soon")
-                      );
                     }
 
                     setMobileOpen(false);
@@ -122,6 +124,12 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
                 >
                   <Icon size={19} />
                   {item.name}
+
+                  {!available && (
+                    <span className="ml-auto text-[9px] text-slate-400">
+                      SOON
+                    </span>
+                  )}
                 </NavLink>
               );
             })}
@@ -130,10 +138,10 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
 
         </div>
 
-        {/* Create event */}
         <div className="p-4 border-t border-slate-100">
 
           <div className="bg-indigo-50 rounded-xl p-4">
+
             <div className="text-indigo-700 font-semibold text-sm">
               Ready to host an event?
             </div>
@@ -144,15 +152,15 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
 
             <button
               onClick={() => {
-                window.dispatchEvent(
-                  new CustomEvent("event-platform-create-event")
-                );
+                navigate("/events/create");
+                setMobileOpen(false);
               }}
               className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2"
             >
               <PlusCircle size={17} />
               Create Event
             </button>
+
           </div>
 
           <p className="text-center text-xs text-slate-400 mt-5">

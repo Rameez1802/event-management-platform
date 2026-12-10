@@ -12,14 +12,17 @@ import DashboardLayout from "./components/DashboardLayout";
 
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
+
 import Dashboard from "./pages/dashboard/Dashboard";
+import CreateEvent from "./pages/dashboard/CreateEvent";
+import Events from "./pages/dashboard/Events";
+import EditEvent from "./pages/dashboard/EditEvent";
 
 import { Toaster } from "react-hot-toast";
 
 function App() {
   return (
     <BrowserRouter>
-
       <AuthProvider>
 
         <Toaster position="top-right" />
@@ -30,9 +33,8 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
-          {/* Protected organization routes */}
+          {/* Protected routes */}
           <Route element={<ProtectedRoute />}>
-
             <Route element={<DashboardLayout />}>
 
               <Route
@@ -40,17 +42,29 @@ function App() {
                 element={<Dashboard />}
               />
 
-            </Route>
+              <Route
+                path="/events"
+                element={<Events />}
+              />
 
+              <Route
+                path="/events/create"
+                element={<CreateEvent />}
+              />
+
+              <Route
+                path="/events/edit/:id"
+                element={<EditEvent />}
+              />
+
+            </Route>
           </Route>
 
-          {/* Default route */}
           <Route
             path="/"
             element={<Navigate to="/dashboard" replace />}
           />
 
-          {/* Invalid route */}
           <Route
             path="*"
             element={<Navigate to="/dashboard" replace />}
@@ -59,7 +73,6 @@ function App() {
         </Routes>
 
       </AuthProvider>
-
     </BrowserRouter>
   );
 }
