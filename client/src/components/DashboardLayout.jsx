@@ -1,11 +1,13 @@
 
 import { useState, useEffect } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
-import { Menu, Bell, LogOut, Building2 } from "lucide-react";
+import { Menu, LogOut, Building2 } from "lucide-react";
 
 import Sidebar from "./Sidebar";
 import { useAuth } from "../context/AuthContext";
 import toast from "react-hot-toast";
+
+import NotificationBell from "./NotificationBell";
 
 const DashboardLayout = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -92,14 +94,7 @@ const DashboardLayout = () => {
 
           <div className="flex items-center gap-3 md:gap-5">
 
-            <button
-              className="relative p-2 rounded-lg hover:bg-slate-100 text-slate-500"
-              title="Notifications"
-              onClick={() => toast("No new notifications.")}
-            >
-              <Bell size={20} />
-              <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-indigo-600 border-2 border-white" />
-            </button>
+            <NotificationBell />
 
             <div className="hidden sm:flex items-center gap-3 border-l border-slate-200 pl-5">
 

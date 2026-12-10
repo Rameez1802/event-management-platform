@@ -1,136 +1,424 @@
 
 import mongoose from "mongoose";
 
+const landingPageSectionSchema = new mongoose.Schema(
+    {
+        type: {
+            type: String,
+            enum: [
+                "about",
+                "schedule",
+                "speakers",
+                "sponsors",
+                "faq",
+                "venue",
+                "contact"
+            ],
+            required: true
+        },
+        title: {
+            type: String,
+            default: ""
+        },
+        content: {
+            type: String,
+            default: ""
+        },
+        visible: {
+            type: Boolean,
+            default: true
+        },
+        order: {
+            type: Number,
+            default: 0
+        }
+    },
+    { _id: true }
+);
+
+const landingPageSchema = new mongoose.Schema(
+    {
+        theme: {
+            type: String,
+            enum: ["modern", "minimal", "dark"],
+            default: "modern"
+        },
+        primaryColor: {
+            type: String,
+            default: "#4F46E5"
+        },
+        secondaryColor: {
+            type: String,
+            default: "#0F172A"
+        },
+        backgroundColor: {
+            type: String,
+            default: "#FFFFFF"
+        },
+
+        textColor: {
+            type: String,
+            default: "#111827"
+        },
+
+        fontFamily: {
+            type: String,
+            enum: ["Inter", "Roboto", "Poppins", "Open Sans"],
+            default: "Inter"
+        },
+
+        buttonStyle: {
+            type: String,
+            enum: ["rounded", "square", "pill"],
+            default: "rounded"
+        },
+
+        heroStyle: {
+            type: String,
+            enum: ["solid", "gradient"],
+            default: "solid"
+        },
+
+        sections: {
+            type: [landingPageSectionSchema],
+            default: [
+                {
+                    type: "about",
+                    title: "About This Event",
+                    content: "",
+                    visible: true,
+                    order: 0
+                },
+                {
+                    type: "schedule",
+                    title: "Event Schedule",
+                    content: "",
+                    visible: true,
+                    order: 1
+                },
+                {
+                    type: "speakers",
+                    title: "Our Speakers",
+                    content: "",
+                    visible: true,
+                    order: 2
+                },
+                {
+                    type: "sponsors",
+                    title: "Our Sponsors",
+                    content: "",
+                    visible: true,
+                    order: 3
+                },
+                {
+                    type: "faq",
+                    title: "Frequently Asked Questions",
+                    content: "",
+                    visible: true,
+                    order: 3
+                },
+                {
+                    type: "venue",
+                    title: "Event Venue",
+                    content: "",
+                    visible: true,
+                    order: 4
+                },
+                {
+                    type: "contact",
+                    title: "Contact Information",
+                    content: "",
+                    visible: true,
+                    order: 5
+                }
+            ]
+        },
+        published: {
+            type: Boolean,
+            default: false
+        }
+    },
+    { _id: false }
+);
+
+const registrationFieldSchema = new mongoose.Schema(
+    {
+        label: {
+            type: String,
+            required: true,
+            trim: true
+        },
+        name: {
+            type: String,
+            required: true,
+            trim: true
+        },
+        type: {
+            type: String,
+            enum: [
+                "text",
+                "textarea",
+                "email",
+                "phone",
+                "number",
+                "dropdown",
+                "radio",
+                "checkbox",
+                "date"
+            ],
+            required: true
+        },
+        required: {
+            type: Boolean,
+            default: false
+        },
+        placeholder: {
+            type: String,
+            default: ""
+        },
+        options: {
+            type: [String],
+            default: []
+        },
+        order: {
+            type: Number,
+            default: 0
+        }
+    },
+    { _id: true }
+);
+
+
+const ticketCategorySchema = new mongoose.Schema(
+    {
+        name: {
+            type: String,
+            required: true,
+            trim: true,
+            maxlength: 60
+        },
+        description: {
+            type: String,
+            default: "",
+            maxlength: 300
+        },
+        quantity: {
+            type: Number,
+            required: true,
+            min: 1
+        },
+        registeredCount: {
+            type: Number,
+            default: 0,
+            min: 0
+        },
+        order: {
+            type: Number,
+            default: 0
+        }
+    },
+    { _id: true }
+);
+
+
+
 const eventSchema = new mongoose.Schema(
-  {
-    organizationId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Organization",
-      required: true,
-      index: true
-    },
 
-    name: {
-      type: String,
-      required: [true, "Event name is required"],
-      trim: true,
-      maxlength: 150
-    },
 
-    slug: {
-      type: String,
-      unique: true,
-      required: true,
-      lowercase: true,
-      trim: true
-    },
+    {
+        organizationId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Organization",
+            required: true,
+            index: true
+        },
 
-    description: {
-      type: String,
-      required: [true, "Event description is required"],
-      maxlength: 3000
-    },
+        name: {
+            type: String,
+            required: [true, "Event name is required"],
+            trim: true,
+            maxlength: 150
+        },
 
-    category: {
-      type: String,
-      required: true,
-      enum: [
-        "Technology",
-        "Education",
-        "Business",
-        "Music",
-        "Sports",
-        "Workshop",
-        "Conference",
-        "Other"
-      ]
-    },
+        slug: {
+            type: String,
+            unique: true,
+            required: true,
+            lowercase: true,
+            trim: true
+        },
 
-    date: {
-      type: Date,
-      required: true
-    },
+        description: {
+            type: String,
+            required: [true, "Event description is required"],
+            maxlength: 3000
+        },
 
-    startTime: {
-      type: String,
-      required: true
-    },
+        category: {
+            type: String,
+            required: true,
+            enum: [
+                "Technology",
+                "Education",
+                "Business",
+                "Music",
+                "Sports",
+                "Workshop",
+                "Conference",
+                "Other"
+            ]
+        },
 
-    endTime: {
-      type: String,
-      required: true
-    },
+        date: {
+            type: Date,
+            required: true
+        },
 
-    eventType: {
-      type: String,
-      enum: ["online", "offline"],
-      required: true
-    },
+        startTime: {
+            type: String,
+            required: true
+        },
 
-    venue: {
-      type: String,
-      default: ""
-    },
+        endTime: {
+            type: String,
+            required: true
+        },
 
-    address: {
-      type: String,
-      default: ""
-    },
+        eventType: {
+            type: String,
+            enum: ["online", "offline"],
+            required: true
+        },
 
-    meetingLink: {
-      type: String,
-      default: ""
-    },
+        venue: {
+            type: String,
+            default: ""
+        },
 
-    organizerDetails: {
-      name: {
-        type: String,
-        required: true
-      },
-      email: {
-        type: String,
-        required: true
-      },
-      phone: {
-        type: String,
-        required: true
-      }
-    },
+        address: {
+            type: String,
+            default: ""
+        },
 
-    contactInformation: {
-      email: String,
-      phone: String
-    },
+        meetingLink: {
+            type: String,
+            default: ""
+        },
 
-    banner: {
-      type: String,
-      default: ""
-    },
+        organizerDetails: {
+            name: {
+                type: String,
+                required: true
+            },
+            email: {
+                type: String,
+                required: true
+            },
+            phone: {
+                type: String,
+                required: true
+            }
+        },
 
-    bannerPublicId: {
-      type: String,
-      default: ""
-    },
+        contactInformation: {
+            email: String,
+            phone: String
+        },
 
-    logo: {
-      type: String,
-      default: ""
-    },
+        banner: {
+            type: String,
+            default: ""
+        },
 
-    logoPublicId: {
-      type: String,
-      default: ""
-    },
+        bannerPublicId: {
+            type: String,
+            default: ""
+        },
 
-    status: {
-      type: String,
-      enum: ["draft", "published", "cancelled"],
-      default: "draft"
+        logo: {
+            type: String,
+            default: ""
+        },
+
+        logoPublicId: {
+            type: String,
+            default: ""
+        },
+
+        status: {
+            type: String,
+            enum: ["draft", "published", "cancelled"],
+            default: "draft"
+        },
+
+        landingPage: {
+            type: landingPageSchema,
+            default: () => ({})
+        },
+
+        registrationFields: {
+            type: [registrationFieldSchema],
+            default: []
+        },
+
+
+        // FREE TICKET CATEGORIES
+        ticketCategories: {
+            type: [ticketCategorySchema],
+            default: []
+        },
+
+        // Overall event registration capacity
+        maxRegistrations: {
+            type: Number,
+            default: null,
+            min: 1
+        },
+
+        registrationCount: {
+            type: Number,
+            default: 0,
+            min: 0
+        },
+
+        // Registration availability dates
+        registrationStartDate: {
+            type: Date,
+            default: null
+        },
+
+        registrationEndDate: {
+            type: Date,
+            default: null
+        },
+
+        // Organizer can manually close registrations
+        registrationsClosed: {
+            type: Boolean,
+            default: false
+        },
+
+        moderationReason: {
+            type: String,
+            default: ""
+        },
+
+        moderatedAt: {
+            type: Date,
+            default: null
+        },
+
+        moderatedBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Admin",
+            default: null
+        },
+
+    },
+    {
+        timestamps: true
     }
-  },
-  {
-    timestamps: true
-  }
+
 );
 
 // Useful indexes

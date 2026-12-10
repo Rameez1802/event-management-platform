@@ -9,6 +9,16 @@ import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import eventRoutes from "./routes/eventRoutes.js";
+import landingPageRoutes from "./routes/landingPageRoutes.js";
+import publicEventRoutes from "./routes/publicEventRoutes.js";
+import publicRegistrationRoutes from "./routes/publicRegistrationRoutes.js";
+import registrationRoutes from "./routes/registrationRoutes.js";
+import organizationRoutes from "./routes/organizationRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
+import registrationFormRoutes from "./routes/registrationFormRoutes.js";
+import ticketRoutes from "./routes/ticketRoutes.js";
+import adminAuthRoutes from "./routes/adminAuthRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
 
 dotenv.config();
 
@@ -49,6 +59,16 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/events", eventRoutes);
+app.use("/api/events", landingPageRoutes);
+app.use("/api/public/events", publicEventRoutes);
+app.use("/api/public/events", publicRegistrationRoutes);
+app.use("/api/registrations", registrationRoutes);
+app.use("/api/organization", organizationRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/events", registrationFormRoutes);
+app.use("/api/events", ticketRoutes);
+app.use("/api/admin/auth", adminAuthRoutes);
+app.use("/api/admin", adminRoutes);
 
 // 404 handler
 app.use((req, res) => {

@@ -17,6 +17,7 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^8.9.5",
     "multer": "^2.5.0",
+    "nodemailer": "^10.6.6",
     "slugify": "^1.6.9"
   },
   "devDependencies": {

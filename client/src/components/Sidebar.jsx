@@ -98,7 +98,9 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
 
               const available = [
                 "/dashboard",
-                "/events"
+                "/events",
+                "/participants",
+                "/settings"
               ].includes(item.path);
 
               return (

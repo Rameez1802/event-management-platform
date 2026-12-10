@@ -6,7 +6,10 @@ import {
   getOrganizationEvents,
   getEventById,
   updateEvent,
-  deleteEvent
+  deleteEvent,
+  publishEvent,
+    unpublishEvent,
+    updateRegistrationStatus
 } from "../controllers/eventController.js";
 
 import { protect } from "../middleware/authMiddleware.js";
@@ -42,6 +45,15 @@ router.put(
   ]),
   updateEvent
 );
+
+// Publish event
+router.patch("/:id/publish", publishEvent);
+
+// Unpublish event
+router.patch("/:id/unpublish", unpublishEvent);
+
+// Close or reopen registrations
+router.patch("/:id/registration-status", updateRegistrationStatus);
 
 // Delete event
 router.delete("/:id", deleteEvent);

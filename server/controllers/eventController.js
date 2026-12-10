@@ -458,3 +458,143 @@ export const deleteEvent = async (req, res) => {
         });
     }
 };
+
+// PUBLISH EVENT
+export const publishEvent = async (req, res) => {
+    try {
+        const event = await Event.findOne({
+            _id: req.params.id,
+            organizationId: req.organization._id
+        });
+
+        if (!event) {
+            return res.status(404).json({
+                success: false,
+                message: "Event not found."
+            });
+        }
+
+        if (event.status === "cancelled") {
+            return res.status(400).json({
+                success: false,
+                message: "Cancelled events cannot be published."
+            });
+        }
+
+        event.status = "published";
+
+        if (event.landingPage) {
+            event.landingPage.published = true;
+        }
+
+        await event.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Event published successfully!",
+            event
+        });
+
+    } catch (error) {
+        console.error("Publish event error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to publish event."
+        });
+    }
+};
+
+
+// UNPUBLISH EVENT
+export const unpublishEvent = async (req, res) => {
+    try {
+        const event = await Event.findOne({
+            _id: req.params.id,
+            organizationId: req.organization._id
+        });
+
+        if (!event) {
+            return res.status(404).json({
+                success: false,
+                message: "Event not found."
+            });
+        }
+
+        event.status = "draft";
+
+        if (event.landingPage) {
+            event.landingPage.published = false;
+        }
+
+        await event.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Event unpublished successfully!",
+            event
+        });
+
+    } catch (error) {
+        console.error("Unpublish event error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to unpublish event."
+        });
+    }
+};
+
+
+// CLOSE OR REOPEN REGISTRATIONS
+export const updateRegistrationStatus = async (req, res) => {
+    try {
+        const { closed } = req.body;
+
+        if (typeof closed !== "boolean") {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide a valid registration status."
+            });
+        }
+
+        const event = await Event.findOne({
+            _id: req.params.id,
+            organizationId: req.organization._id
+        });
+
+        if (!event) {
+            return res.status(404).json({
+                success: false,
+                message: "Event not found."
+            });
+        }
+
+        if (event.status === "cancelled" && !closed) {
+            return res.status(400).json({
+                success: false,
+                message: "Registrations cannot be reopened for a cancelled event."
+            });
+        }
+
+        event.registrationsClosed = closed;
+
+        await event.save();
+
+        return res.status(200).json({
+            success: true,
+            message: closed
+                ? "Registrations closed successfully!"
+                : "Registrations reopened successfully!",
+            event
+        });
+
+    } catch (error) {
+        console.error("Update registration status error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to update registration status."
+        });
+    }
+};

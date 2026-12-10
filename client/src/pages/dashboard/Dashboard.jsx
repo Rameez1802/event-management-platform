@@ -410,15 +410,15 @@ const Dashboard = () => {
                                     >
 
                                         <td className="py-4 font-medium text-sm text-slate-800">
-                                            {registration.participantName || "Participant"}
+                                            {registration.attendeeName || "Participant"}
                                         </td>
 
                                         <td className="py-4 text-sm text-slate-500">
-                                            {registration.participantEmail || "-"}
+                                            {registration.attendeeEmail || "-"}
                                         </td>
 
                                         <td className="py-4 text-sm text-slate-500">
-                                            {formatDate(registration.registeredAt)}
+                                            {formatDate(registration.createdAt)}
                                         </td>
 
                                         <td className="py-4 text-xs text-indigo-600 font-medium">
