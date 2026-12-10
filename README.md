@@ -355,9 +355,9 @@ These credentials should be replaced with working test account credentials befor
 
 https://github.com/Rameez1802/event-management-platform
 
-**Live Frontend:** `[Add Vercel deployment URL]`
+**Live Frontend:** `event-management-app-pi-ruby.vercel.app`
 
-**Live Backend:** `[Add Render deployment URL]`
+**Live Backend:** `https://event-management-platform-api-qkkp.onrender.com`
 
 The frontend and backend can be deployed separately using Vercel and Render.
 
